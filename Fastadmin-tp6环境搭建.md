@@ -46,6 +46,8 @@
   > Update of Channel "pecl.php.net" succeeded
 * 查看php版本 `php -v`
   > PHP 7.4.3 (cli)
+* `systemctl start php-fpm`
+* `systemctl enable php-fpm`
 
 ### 3. 安装php其他扩展
 3.1 安装lzf压缩算法扩展
@@ -228,9 +230,20 @@ server
          }
 }
 ```
+* 重启nginx `systemctl restart nginx`
 
 11.3 调试网站
-* 阿里云解析域名www.myapp.cn到服务器IP地址，访问域名，一键创建数据库并导入数据
+* 阿里云解析域名www.myapp.cn到服务器IP地址
+* 设置目录可写权限
+```
+chmod 777 -R /data/myapp/runtime
+chmod 777 -R /data/myapp/config
+chmod 777 -R /data/myapp/public
+chmod 777 -R /data/myapp/addons
+chmod 777 -R /data/myapp/app
+```
+* 编辑配置文件 `mv .env.example .env` 修改APP_DEBUG=true
+* 访问域名，一键创建数据库并导入数据
 
 11.4 安装SSL域名证书
 * 阿里云申请免费SSL证书，下载nginx证书
@@ -250,6 +263,7 @@ server
   root /data/myapp/public/;
 ...
 ```
+* 重启nginx `systemctl restart nginx`
 
 ## 3. linux系统的系统分区用途如下
 * / 根目录，存放系统文件，并且挂载所有的文件系统
