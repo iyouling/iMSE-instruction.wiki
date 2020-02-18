@@ -43,7 +43,15 @@
   > PHP 7.4.3 (cli)
 
 ### 3. 安装php其他扩展
-3.1 安装Imagick扩展
+3.1 安装lzf压缩算法扩展
+* `pecl install lzf`
+* 配置 `vi /etc/php.d/30-lzf.ini` 添加 `extension=lzf`
+
+3.2 安装igbinary序列化扩展
+* `pecl install igbinary`
+* 配置 `vi /etc/php.d/30-igbinary.ini` 添加 `extension=igbinary`
+
+3.3 安装Imagick图像处理扩展
 * 安装Imagick `yum install ImageMagick ImageMagick-devel ImageMagick-perl`
   > Installed: ImageMagick.x86_64 0:6.7.8.9-18.el7  ImageMagick-devel.x86_64 0:6.7.8.9-18.el7  ImageMagick-perl.x86_64 0:6.7.8.9-18.el7
 * 查看Imagick版本 `convert --version`
@@ -52,13 +60,15 @@
   > You should add "extension=imagick.so" to php.ini
 * 配置 `vi /etc/php.d/30-imagick.ini` 添加 `extension=imagick`
 
-3.2 安装Redis扩展
+3.4 安装Redis扩展
 * `yum --enablerepo=remi install redis`
-* 修改redis.ini守护进程 `demonize on`
-* `rpm -qa |grep redis`
-* 设置密码 `redis-cli` `config set requirepass`
+* 修改redis.ini守护进程 `vim /etc/redis.conf` 修改136行 `daemonize yes`
+* 查看redis版本号 `rpm -qa |grep redis`
+  > redis-5.0.7-1.el7.remi.x86_64
+* 启动redis `systemctl start redis` `systemctl enable redis`
+* 设置密码 `redis-cli` `config set requirepass xxx`
 * php官网下载redis扩展页面 http://pecl.php.net/package/redis
-* 根据信息下载最新版 `wget http://pecl.php.net/get/redis-5.1.1.tgz`
+* 根据信息下载最新稳定版 `cd /home` `wget http://pecl.php.net/get/redis-5.1.1.tgz`
 * 编译安装phpredis扩展库
 ```
 tar -xzvf redis-5.1.1.tgz
@@ -69,48 +79,46 @@ make && make install
 ```
 * 配置 `vi /etc/php.d/30-redis.ini` 添加 `extension=redis`
 
-3.3 安装Swoole扩展
+3.5 安装Swoole扩展
 * `pecl install swoole`
+* 询问是否开启，全部选择y回车
 * 配置 `vi /etc/php.d/30-swoole.ini` 添加 `extension=swoole`
-
-3.4 安装lzf扩展
-* `pecl install lzf`
-* 配置 `vi /etc/php.d/30-lzf.ini` 添加 `extension=lzf`
-
-3.5 安装igbinary扩展
-* `pecl install igbinary`
-* 配置 `vi /etc/php.d/30-igbinary.ini` 添加 `extension=igbinary`
 
 ### 4. 安装Nginx
 * `yum install nginx`
+  > nginx version: nginx/1.16.1
 * `systemctl start nginx`
 * `systemctl enable nginx`
 
 ### 5. 安装composer
 * 安装mcrypt扩展时需要系统先安装相关的库 `yum install libmcrypt libmcrypt-devel`
-* `curl -sS https://getcomposer.org/installer | php`
-* `mv composer.phar /usr/local/bin/composer` 或使用软连接
+* `cd /home` `curl -sS https://getcomposer.org/installer | php`
+* `mv composer.phar /usr/local/bin/composer`
+  > Composer version 1.9.3 2020-02-04 12:58:49
 
 ### 6. 安装docker
 * 安装需要的软件包 `yum install device-mapper-persistent-data lvm2`
 * 设置yum源 `yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo`
 * 清空yum缓存 `yum makecache`
 * 查看docker版本 `yum list docker-ce --showduplicates|sort -r`
-* 安装docker `yum  install  docker-ce-19.03.5.ce -y`
+* 选择最新稳定版，版本号介于:和-之间，如3:19.03.6-3.el7，版本号为19.03.6
+* 安装docker `yum install docker-ce-19.03.6`
 * 启动docker `systemctl start docker`
 * 查看状态 `systemctl status docker`
 * 加入开机自启 `systemctl enable docker`
-* 配置国内镜像
+* 配置国内镜像 `vi /etc/docker/daemon.json` 添加以下代码
 ```
-vi /etc/docker/daemon.json 
 {
 "registry-mirrors": ["http://hub-mirror.c.163.com"]
 }
 ```
 * 重启服务 `systemctl restart docker`
 
-### 7. 安装docker composer
-* `curl -L https://github.com/docker/compose/releases/download/1.17.1/docker-compose-`uname -s`-`uname -m` -o /usr/local/bin/docker-compose`
+### 7. 安装docker compose
+* 根据系统版本下载
+```
+curl -L https://github.com/docker/compose/releases/download/1.17.1/docker-compose-`uname -s`-`uname -m` -o /usr/local/bin/docker-compose
+```
 * `chmod +x /usr/local/bin/docker-compose`
 * 查看docker版本 `docker-compose version`
 
