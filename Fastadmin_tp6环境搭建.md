@@ -34,7 +34,5 @@
 * yum更新 `yum update`
 * > Updated: ...
 * yum安装编译软件 `yum install gcc automake autoconf libtool make`
-* > Installed:
-  autoconf.noarch 0:2.69-11.el7     automake.noarch 0:1.13.4-3.el7   gcc.x86_64 0:4.8.5-39.el7  
-  libtool.x86_64 0:2.4.2-22.el7_3
+  > Installed: autoconf.noarch 0:2.69-11.el7  automake.noarch 0:1.13.4-3.el7  gcc.x86_64 0:4.8.5-39.el7  libtool.x86_64 0:2.4.2-22.el7_3
 
