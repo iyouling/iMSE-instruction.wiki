@@ -3,13 +3,18 @@
 * Linux
 * Centos7.7
 * PHP 7.4
+* Swoole 4.4.15
 * Nginx 1.16
 * Redis-cli 5.0.7
+* Imagick 6.7.8
 * git 1.8.3.1
-* composer
-* node 6.17.1
-* npm 3.10
-* bower
+* composer 1.9.3
+* docker 19.03.6
+* docker-compose 1.17.1
+* node 12.14.1
+* npm 6.13.4
+* bower 1.8.8
+* ab 2.3
 
 ## 2.步骤
 ### 1. 查看内核和系统
@@ -83,6 +88,8 @@ make && make install
 * `pecl install swoole`
 * 询问是否开启，全部选择y回车
 * 配置 `vi /etc/php.d/30-swoole.ini` 添加 `extension=swoole`
+* 查看版本 `php --ri swoole`
+  > Version => 4.4.15
 
 ### 4. 安装Nginx
 * `yum install nginx`
@@ -128,61 +135,121 @@ curl -L https://github.com/docker/compose/releases/download/1.17.1/docker-compos
 ### 9. 安装nodejs+npm+bower
 * 安装nodejs+npm
 ```
+cd /home
 wget https://nodejs.org/dist/v12.14.1/node-v12.14.1-linux-x64.tar.xz
 tar xf node-v12.14.1-linux-x64.tar.xz
-ln -s /usr/docker/nodejs/node-v12.14.1-linux-x64/bin/node /usr/local/bin
-ln -s /usr/docker/nodejs/node-v12.14.1-linux-x64/bin/npm /usr/local/bin
+ln -s /home/node-v12.14.1-linux-x64/bin/node /usr/local/bin
+ln -s /home/node-v12.14.1-linux-x64/bin/npm /usr/local/bin
 ```
 * 安装bower `npm install -g bower`
-* 软连接 `ln -s /usr/docker/nodejs/node-v12.14.1-linux-x64/bin/bower /usr/local/bin`
-* 安装jquery插件 `bower install jquery`
+* 软连接 `ln -s /home/node-v12.14.1-linux-x64/bin/bower /usr/local/bin`
+* 安装jquery插件 `bower install jquery --allow-root`
 * 更新插件 `bower update jquery --allow-root`
-* 卸载插件 `bower uninstall jquery`
+* 卸载插件 `bower uninstall jquery --allow-root`
 
 ### 10. 安装ab压测工具
 * 安装ab压力测试工具 `yum -y install httpd-tools Centos`
-* 使用说明 `ab -n 请求书 -c 并发数 -k 保持连接`
+* 使用说明 `ab -n 请求数 -c 并发数 -k 保持连接`
 
 ### 11. 安装Fastadmin-tp6
 11.1 命令行安装
-* 克隆FastAdmin-TP6到你本地 `git clone https://gitee.com/nymondo/fastadmin-tp6`
-* 进入目录 `cd fastadmin-tp6`
-* 下载前端插件依赖包 `bower install`
+* 新建文件夹 `mkdir /data && cd /data`
+* 克隆FastAdmin-TP6(已更名为yfcmf-tp6)到你本地 `git clone https://gitee.com/nymondo/yfcmf-tp6`
+* 目录改名 `mv yfcmf-tp6 myapp`
+* 进入目录 `cd myapp`
+* 下载前端插件依赖包 `bower install --allow-root`
 * 下载PHP依赖包 `composer install`
-* 一键创建数据库并导入数据
 * 如果composer install失败，请尝试在命令行进行切换配置到国内源，命令如下
 `composer config -g repo.packagist composer https://packagist.laravel-china.org`
 
 11.2 配置nginx
-* 添加虚拟主机并绑定到fastadmin-tp6/public目录
+* 编辑nginx的默认配置文件 `vim /etc/nginx/nginx.conf`
+* 将server部分注释，以支持conf.d内配置文件正常使用
 ```
-server {
-        listen       80;
-        server_name  www.fa.com *.fa.com;
-        root   "C:/phpstudy/WWW/FastAdmin-TP6/public";
-        location / {
-            index  index.html index.htm index.php;
-            	#主要是这一段一定要确保存在
+...
+include /etc/nginx/conf.d/*.conf;
+
+    #server {
+    #    listen       80 default_server;
+    #    listen       [::]:80 default_server;
+    #    server_name  _;
+    #    root         /usr/share/nginx/html;
+
+        # Load configuration files for the default server block.
+     #   include /etc/nginx/default.d/*.conf;
+
+     #   location / {
+     #   }
+
+      #  error_page 404 /404.html;
+      #      location = /40x.html {
+      #  }
+
+      #  error_page 500 502 503 504 /50x.html;
+      #      location = /50x.html {
+      #  }
+    #}
+...
+```
+
+* 新建虚拟主机配置文件 `vim /etc/nginx/conf.d/myapp.conf`
+* 添加虚拟主机并绑定到/data/myapp/public目录
+```
+server
+{
+         listen 80;
+         server_name www.myapp.cn api.myapp.cn myapp.cn;
+         root /data/myapp/public/;
+         location / {
+                index index.html index.htm index.php;
                 if (!-e $request_filename) {
                     rewrite  ^(.*)$  /index.php?s=/$1  last;
                     break;
                 }
-                #结束
-            #autoindex  on;
-        }
-        location ~ \.php(.*)$ {
-            fastcgi_pass   127.0.0.1:9000;
-            fastcgi_index  index.php;
+         }
+
+         location ~ [^/]\.php(/|$)
+         {
+            try_files $uri =404;
+            fastcgi_pass 127.0.0.1:9000;
             fastcgi_split_path_info  ^((?U).+\.php)(/?.+)$;
             fastcgi_param  SCRIPT_FILENAME  $document_root$fastcgi_script_name;
             fastcgi_param  PATH_INFO  $fastcgi_path_info;
             fastcgi_param  PATH_TRANSLATED  $document_root$fastcgi_path_info;
             include        fastcgi_params;
-        }
+         }
+         location ~ .*\.(gif|jpg|jpeg|png|bmp|swf)$
+         {
+             expires   30d;
+         }
+         location ~ .*\.(js|css)?$
+         {
+             expires   12h;
+         }
 }
 ```
 
-11.3 安装SSL域名证书
+11.3 调试网站
+* 阿里云解析域名www.myapp.cn到服务器IP地址，访问域名，一键创建数据库并导入数据
+
+11.4 安装SSL域名证书
+* 阿里云申请免费SSL证书，下载nginx证书
+* 新建目录/etc/nginx/cert/myapp，上传证书到此目录
+* 修改/etc/nginx/conf.d/myapp.conf文件
+```
+...
+  listen 80;
+  listen 443 ssl;
+  server_name www.myapp.cn api.myapp.cn myapp.cn;
+  ssl_certificate cert/myapp/www.myapp.cn.pem;
+  ssl_certificate_key cert/myapp/www.myapp.cn.key;
+  ssl_session_timeout 5m;
+  ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+  ssl_ciphers ECDHE-RSA-AES128-GCM-SHA256:HIGH:!aNULL:!MD5:!RC4:!DHE;
+  ssl_prefer_server_ciphers on;
+  root /data/myapp/public/;
+...
+```
 
 ## 3. linux系统的系统分区用途如下
 * / 根目录，存放系统文件，并且挂载所有的文件系统
