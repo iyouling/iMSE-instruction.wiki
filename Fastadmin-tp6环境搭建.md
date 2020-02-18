@@ -235,7 +235,7 @@ server
 11.4 安装SSL域名证书
 * 阿里云申请免费SSL证书，下载nginx证书
 * 新建目录/etc/nginx/cert/myapp，上传证书到此目录
-* 修改/etc/nginx/conf.d/myapp.conf文件
+* 修改/etc/nginx/conf.d/myapp.conf
 ```
 ...
   listen 80;
