@@ -46,8 +46,8 @@
   > Update of Channel "pecl.php.net" succeeded
 * 查看php版本 `php -v`
   > PHP 7.4.3 (cli)
-* `systemctl start php-fpm`
-* `systemctl enable php-fpm`
+* 启动php-fpm `systemctl start php-fpm`
+* 设为开机自启 `systemctl enable php-fpm`
 
 ### 3. 安装php其他扩展
 3.1 安装lzf压缩算法扩展
@@ -72,7 +72,8 @@
 * 修改redis.ini守护进程 `vim /etc/redis.conf` 修改136行 `daemonize yes`
 * 查看redis版本号 `rpm -qa |grep redis`
   > redis-5.0.7-1.el7.remi.x86_64
-* 启动redis `systemctl start redis` `systemctl enable redis`
+* 启动redis `systemctl start redis`
+* 设为开机自启 `systemctl enable redis`
 * 设置密码 `redis-cli` `config set requirepass xxx`
 * php官网下载redis扩展页面 http://pecl.php.net/package/redis
 * 根据信息下载最新稳定版 `cd /home` `wget http://pecl.php.net/get/redis-5.1.1.tgz`
@@ -96,8 +97,8 @@ make && make install
 ### 4. 安装Nginx
 * `yum install nginx`
   > nginx version: nginx/1.16.1
-* `systemctl start nginx`
-* `systemctl enable nginx`
+* 启动nginx `systemctl start nginx`
+* 设为开机自启 `systemctl enable nginx`
 
 ### 5. 安装composer
 * 安装mcrypt扩展时需要系统先安装相关的库 `yum install libmcrypt libmcrypt-devel`
@@ -114,7 +115,7 @@ make && make install
 * 安装docker `yum install docker-ce-19.03.6`
 * 启动docker `systemctl start docker`
 * 查看状态 `systemctl status docker`
-* 加入开机自启 `systemctl enable docker`
+* 设为开机自启 `systemctl enable docker`
 * 配置国内镜像 `vi /etc/docker/daemon.json` 添加以下代码
 ```
 {
