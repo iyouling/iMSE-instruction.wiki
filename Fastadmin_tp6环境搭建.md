@@ -17,4 +17,4 @@
 * 查看系统 `cat /etc/issue`
 * 查看centos版本 `cat /etc/redhat-release`
 
-![1](../../blob/master/wiki-assets/1-1.png)
+![1](../blob/master/wiki-assets/1-1.png)
