@@ -1,0 +1,186 @@
+## 1.物料
+* 阿里云
+* Linux
+* Centos7.7
+* PHP 7.4
+* Nginx 1.16
+* Redis-cli 5.0.7
+* git 1.8.3.1
+* composer
+* node 6.17.1
+* npm 3.10
+* bower
+
+## 2.步骤
+### 1. 查看内核和系统
+* 查看内核 `cat /proc/version`
+  > Linux version 3.10.0-1062.9.1.el7.x86_64 (mockbuild@kbuilder.bsys.centos.org) (gcc version 4.8.5 20150623 (Red Hat 4.8.5-39) (GCC) ) #1 SMP Fri Dec 6 15:49:49 UTC 2019
+* 查看系统 `cat /etc/issue`
+  > Kernel
+* 查看centos版本 `cat /etc/redhat-release`
+  > CentOS Linux release 7.7.1908 (Core)
+
+### 2. yum更新remi源安装php7.4及扩展
+* `yum install epel-release`
+  > Installed: epel-release.noarch 0:7-12
+* `yum install http://rpms.remirepo.net/enterprise/remi-release-7.rpm`
+  > Installed: remi-release.noarch 0:7.7-2.el7.remi
+* `yum install yum-utils`
+  > Installed: yum-utils.noarch 0:1.1.31-52.el7
+* 列出php相关的版本源 `yum repolist all | grep php`
+  > remi-php74
+* 配置yum `yum-config-manager --enable remi-php74`
+  > mirrorlist = http://cdn.remirepo.net/enterprise/7/php74/mirror
+* yum更新 `yum update`
+  > Updated: ...
+* yum安装编译软件 `yum install gcc automake autoconf libtool make`
+  > Installed: autoconf.noarch 0:2.69-11.el7  automake.noarch 0:1.13.4-3.el7  gcc.x86_64 0:4.8.5-39.el7  libtool.x86_64 0:2.4.2-22.el7_3
+* yum安装php及相关软件和扩展 `yum install php  php-cli php-fpm php-mysqlnd php-zip php-devel php-gd php-mcrypt php-mbstring php-curl php-xml php-pear php-bcmath php-json php-opcache php-pdo php-pecl-crypto php-pecl-mcrypt php-pecl-geoip php-recode php-snmp php-soap php-zstd`
+  > Installed size: 145 M
+* 更新pecl通道 `pecl channel-update pecl.php.net`
+  > Update of Channel "pecl.php.net" succeeded
+* 查看php版本 `php -v`
+  > PHP 7.4.3 (cli)
+
+### 3. 安装php其他扩展
+3.1 安装Imagick扩展
+* 安装Imagick `yum install ImageMagick ImageMagick-devel ImageMagick-perl`
+  > Installed: ImageMagick.x86_64 0:6.7.8.9-18.el7  ImageMagick-devel.x86_64 0:6.7.8.9-18.el7  ImageMagick-perl.x86_64 0:6.7.8.9-18.el7
+* 查看Imagick版本 `convert --version`
+  > Version: ImageMagick 6.7.8-9 2019-08-08 Q16 http://www.imagemagick.org
+* 安装Imagick扩展 `pecl install imagick`
+  > You should add "extension=imagick.so" to php.ini
+* 配置 `vi /etc/php.d/30-imagick.ini` 添加 `extension=imagick`
+
+3.2 安装Redis扩展
+* `yum --enablerepo=remi install redis`
+* 修改redis.ini守护进程 `demonize on`
+* `rpm -qa |grep redis`
+* 设置密码 `redis-cli` `config set requirepass`
+* php官网下载redis扩展页面 http://pecl.php.net/package/redis
+* 根据信息下载最新版 `wget http://pecl.php.net/get/redis-5.1.1.tgz`
+* 编译安装phpredis扩展库
+```
+tar -xzvf redis-5.1.1.tgz
+cd redis-5.1.1
+/usr/bin/phpize
+./configure --with-php-config=/usr/bin/php-config
+make && make install
+```
+* 配置 `vi /etc/php.d/30-redis.ini` 添加 `extension=redis`
+
+3.3 安装Swoole扩展
+* `pecl install swoole`
+* 配置 `vi /etc/php.d/30-swoole.ini` 添加 `extension=swoole`
+
+3.4 安装lzf扩展
+* `pecl install lzf`
+* 配置 `vi /etc/php.d/30-lzf.ini` 添加 `extension=lzf`
+
+3.5 安装igbinary扩展
+* `pecl install igbinary`
+* 配置 `vi /etc/php.d/30-igbinary.ini` 添加 `extension=igbinary`
+
+### 4. 安装Nginx
+* `yum install nginx`
+* `systemctl start nginx`
+* `systemctl enable nginx`
+
+### 5. 安装composer
+* 安装mcrypt扩展时需要系统先安装相关的库 `yum install libmcrypt libmcrypt-devel`
+* `curl -sS https://getcomposer.org/installer | php`
+* `mv composer.phar /usr/local/bin/composer` 或使用软连接
+
+### 6. 安装docker
+* 安装需要的软件包 `yum install device-mapper-persistent-data lvm2`
+* 设置yum源 `yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo`
+* 清空yum缓存 `yum makecache`
+* 查看docker版本 `yum list docker-ce --showduplicates|sort -r`
+* 安装docker `yum  install  docker-ce-19.03.5.ce -y`
+* 启动docker `systemctl start docker`
+* 查看状态 `systemctl status docker`
+* 加入开机自启 `systemctl enable docker`
+* 配置国内镜像
+```
+vi /etc/docker/daemon.json 
+{
+"registry-mirrors": ["http://hub-mirror.c.163.com"]
+}
+```
+* 重启服务 `systemctl restart docker`
+
+### 7. 安装docker composer
+* `curl -L https://github.com/docker/compose/releases/download/1.17.1/docker-compose-`uname -s`-`uname -m` -o /usr/local/bin/docker-compose`
+* `chmod +x /usr/local/bin/docker-compose`
+* 查看docker版本 `docker-compose version`
+
+### 8. 安装git
+* `yum install git`
+
+### 9. 安装nodejs+npm+bower
+* 安装nodejs+npm
+```
+wget https://nodejs.org/dist/v12.14.1/node-v12.14.1-linux-x64.tar.xz
+tar xf node-v12.14.1-linux-x64.tar.xz
+ln -s /usr/docker/nodejs/node-v12.14.1-linux-x64/bin/node /usr/local/bin
+ln -s /usr/docker/nodejs/node-v12.14.1-linux-x64/bin/npm /usr/local/bin
+```
+* 安装bower `npm install -g bower`
+* 软连接 `ln -s /usr/docker/nodejs/node-v12.14.1-linux-x64/bin/bower /usr/local/bin`
+* 安装jquery插件 `bower install jquery`
+* 更新插件 `bower update jquery --allow-root`
+* 卸载插件 `bower uninstall jquery`
+
+### 10. 安装ab压测工具
+* 安装ab压力测试工具 `yum -y install httpd-tools Centos`
+* 使用说明 `ab -n 请求书 -c 并发数 -k 保持连接`
+
+### 11. 安装Fastadmin-tp6
+11.1 命令行安装
+* 克隆FastAdmin-TP6到你本地 `git clone https://gitee.com/nymondo/fastadmin-tp6`
+* 进入目录 `cd fastadmin-tp6`
+* 下载前端插件依赖包 `bower install`
+* 下载PHP依赖包 `composer install`
+* 一键创建数据库并导入数据
+* 如果composer install失败，请尝试在命令行进行切换配置到国内源，命令如下
+`composer config -g repo.packagist composer https://packagist.laravel-china.org`
+
+11.2 配置nginx
+* 添加虚拟主机并绑定到fastadmin-tp6/public目录
+```
+server {
+        listen       80;
+        server_name  www.fa.com *.fa.com;
+        root   "C:/phpstudy/WWW/FastAdmin-TP6/public";
+        location / {
+            index  index.html index.htm index.php;
+            	#主要是这一段一定要确保存在
+                if (!-e $request_filename) {
+                    rewrite  ^(.*)$  /index.php?s=/$1  last;
+                    break;
+                }
+                #结束
+            #autoindex  on;
+        }
+        location ~ \.php(.*)$ {
+            fastcgi_pass   127.0.0.1:9000;
+            fastcgi_index  index.php;
+            fastcgi_split_path_info  ^((?U).+\.php)(/?.+)$;
+            fastcgi_param  SCRIPT_FILENAME  $document_root$fastcgi_script_name;
+            fastcgi_param  PATH_INFO  $fastcgi_path_info;
+            fastcgi_param  PATH_TRANSLATED  $document_root$fastcgi_path_info;
+            include        fastcgi_params;
+        }
+}
+```
+
+11.3 安装SSL域名证书
+
+## 3. linux系统的系统分区用途如下
+* / 根目录，存放系统文件，并且挂载所有的文件系统
+* /home用户主目录
+* /usr软件以及依赖库文件夹
+* /tmp临时文件
+* /opt自定义软件安装文件夹
+* /proc内存虚拟映射
+* /boot启动文件文件夹
