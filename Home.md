@@ -1,1 +1,1 @@
-# Welcome to the iMSE-instruction wiki!
+# Welcome to iMSE-instruction wiki!
