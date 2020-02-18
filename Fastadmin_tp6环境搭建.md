@@ -14,7 +14,8 @@
 ## 2.步骤
 1. 查看内核和系统
 * 查看内核 `cat /proc/version`
+* > Linux version 3.10.0-1062.9.1.el7.x86_64 (mockbuild@kbuilder.bsys.centos.org) (gcc version 4.8.5 20150623 (Red Hat 4.8.5-39) (GCC) ) #1 SMP Fri Dec 6 15:49:49 UTC 2019
 * 查看系统 `cat /etc/issue`
+* > Kernel
 * 查看centos版本 `cat /etc/redhat-release`
-
-![1](../blob/master/wiki-assets/1-1.png)
+* > CentOS Linux release 7.7.1908 (Core)
