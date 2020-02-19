@@ -266,7 +266,22 @@ chmod 777 -R /data/myapp/app
 ```
 * 重启nginx `systemctl restart nginx`
 
-## 3. linux系统的系统分区用途如下
+### 12. 部分操作过程截图
+![1-1](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-1.png)
+![1-2](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-2.png)
+![1-3](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-3.png)
+![1-4](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-4.png)
+![1-5](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-5.png)
+![1-6](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-6.png)
+![1-7](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-7.png)
+![1-8](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-8.png)
+![1-9](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-9.png)
+![1-10](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-10.png)
+![1-11](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-11.png)
+![1-12](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-12.png)
+![1-13](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-13.png)
+
+# 3. linux系统的系统分区用途如下
 * / 根目录，存放系统文件，并且挂载所有的文件系统
 * /home用户主目录
 * /usr软件以及依赖库文件夹
