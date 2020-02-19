@@ -24,14 +24,17 @@
   > Kernel
 * 查看centos版本 `cat /etc/redhat-release`
   > CentOS Linux release 7.7.1908 (Core)
+
 ![1-1](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-1.png)
 
 ### 2. yum更新remi源安装php7.4及扩展
 * `yum install epel-release`
   > Installed: epel-release.noarch 0:7-12
+
 ![1-2](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-2.png)
 * `yum install http://rpms.remirepo.net/enterprise/remi-release-7.rpm`
   > Installed: remi-release.noarch 0:7.7-2.el7.remi
+
 ![1-3](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-3.png)
 * `yum install yum-utils`
   > Installed: yum-utils.noarch 0:1.1.31-52.el7
