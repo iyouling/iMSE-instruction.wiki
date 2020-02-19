@@ -24,26 +24,36 @@
   > Kernel
 * 查看centos版本 `cat /etc/redhat-release`
   > CentOS Linux release 7.7.1908 (Core)
+![1-1](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-1.png)
 
 ### 2. yum更新remi源安装php7.4及扩展
 * `yum install epel-release`
   > Installed: epel-release.noarch 0:7-12
+![1-2](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-2.png)
 * `yum install http://rpms.remirepo.net/enterprise/remi-release-7.rpm`
   > Installed: remi-release.noarch 0:7.7-2.el7.remi
+![1-3](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-3.png)
 * `yum install yum-utils`
   > Installed: yum-utils.noarch 0:1.1.31-52.el7
+![1-4](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-4.png)
 * 列出php相关的版本源 `yum repolist all | grep php`
   > remi-php74
+![1-5](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-5.png)
 * 配置yum `yum-config-manager --enable remi-php74`
   > mirrorlist = http://cdn.remirepo.net/enterprise/7/php74/mirror
+![1-6](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-6.png)
 * yum更新 `yum update`
   > Updated: ...
+![1-7](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-7.png)
 * yum安装编译软件 `yum install gcc automake autoconf libtool make`
   > Installed: autoconf.noarch 0:2.69-11.el7  automake.noarch 0:1.13.4-3.el7  gcc.x86_64 0:4.8.5-39.el7  libtool.x86_64 0:2.4.2-22.el7_3
+![1-8](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-8.png)
 * yum安装php及相关软件和扩展 `yum install php  php-cli php-fpm php-mysqlnd php-zip php-devel php-gd php-mcrypt php-mbstring php-curl php-xml php-pear php-bcmath php-json php-opcache php-pdo php-pecl-crypto php-pecl-mcrypt php-pecl-geoip php-recode php-snmp php-soap php-zstd`
   > Installed size: 145 M
+![1-9](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-9.png)
 * 更新pecl通道 `pecl channel-update pecl.php.net`
   > Update of Channel "pecl.php.net" succeeded
+![1-10](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-10.png)
 * 查看php版本 `php -v`
   > PHP 7.4.3 (cli)
 * 启动php-fpm `systemctl start php-fpm`
@@ -61,10 +71,13 @@
 3.3 安装Imagick图像处理扩展
 * 安装Imagick `yum install ImageMagick ImageMagick-devel ImageMagick-perl`
   > Installed: ImageMagick.x86_64 0:6.7.8.9-18.el7  ImageMagick-devel.x86_64 0:6.7.8.9-18.el7  ImageMagick-perl.x86_64 0:6.7.8.9-18.el7
+![1-11](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-11.png)
 * 查看Imagick版本 `convert --version`
   > Version: ImageMagick 6.7.8-9 2019-08-08 Q16 http://www.imagemagick.org
+![1-12](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-12.png)
 * 安装Imagick扩展 `pecl install imagick`
   > You should add "extension=imagick.so" to php.ini
+![1-13](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-13.png)
 * 配置 `vi /etc/php.d/30-imagick.ini` 添加 `extension=imagick`
 
 3.4 安装Redis扩展
@@ -265,21 +278,6 @@ chmod 777 -R /data/myapp/app
 ...
 ```
 * 重启nginx `systemctl restart nginx`
-
-### 12. 部分操作过程截图
-![1-1](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-1.png)
-![1-2](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-2.png)
-![1-3](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-3.png)
-![1-4](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-4.png)
-![1-5](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-5.png)
-![1-6](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-6.png)
-![1-7](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-7.png)
-![1-8](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-8.png)
-![1-9](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-9.png)
-![1-10](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-10.png)
-![1-11](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-11.png)
-![1-12](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-12.png)
-![1-13](https://imse-1255691551.cos.ap-shanghai.myqcloud.com/iMSE-wiki/1-13.png)
 
 # 3. linux系统的系统分区用途如下
 * / 根目录，存放系统文件，并且挂载所有的文件系统
